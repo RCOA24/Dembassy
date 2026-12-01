@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const ts = require('typescript');
+const messages = require('../messages/en.json');
 
 const source = fs.readFileSync(path.join(__dirname, '../components/appointment-form.tsx'), 'utf8');
 const compiled = ts.transpileModule(source, {
@@ -38,8 +39,14 @@ function harness(fetchMock) {
   const jsx = (type, props) => ({ type, props });
   const modules = {
     react,
+    'next-intl': { useTranslations: (namespace) => (key, values = {}) => {
+      const message = key.split('.').reduce((object, part) => object?.[part], messages[namespace]);
+      assert.equal(typeof message, 'string', `Missing translation: ${namespace}.${key}`);
+      return message.replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    } },
     'react/jsx-runtime': { jsx, jsxs: jsx },
-    '../lib/site': { services: [{ name: 'Immigration', slug: 'immigration' }] },
+    '../messages/en.json': messages,
+    '../lib/site': { services: [{ name: 'Immigration', slug: 'immigration-services' }] },
     '../public/api/appointment-options.json': { otherService: 'Other', times: ['Morning'] },
   };
   const module = { exports: {} };

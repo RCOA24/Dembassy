@@ -1,43 +1,44 @@
 import type { Metadata } from "next";
 import services from "../public/api/services.json";
+import en from "../messages/en.json";
 
 export { services };
 export const origin = process.env.NEXT_PUBLIC_SITE_URL || "https://dembassy.ky";
 
 const descriptions: Record<string, string> = {
-  "": "Personal guidance for life, travel and business in the Cayman Islands.",
-  about:
-    "Meet D’ Embassy, connecting individuals and businesses across borders.",
-  services:
-    "Explore immigration, visa, passport, business and document services in the Cayman Islands.",
-  contact: "Contact D’ Embassy in George Town, Cayman Islands.",
-  appointment:
-    "Request an appointment with the D’ Embassy team in the Cayman Islands.",
-  careers: "Explore career opportunities with the D’ Embassy team.",
+  "": en.metadata.home,
+  about: en.metadata.about,
+  services: en.metadata.services,
+  contact: en.metadata.contact,
+  appointment: en.metadata.appointment,
+  careers: en.metadata.careers,
 };
 
 export const titles: Record<string, string> = {
-  "": "Home",
-  about: "About us",
-  services: "Our services",
-  contact: "Contact",
-  appointment: "Appointments",
-  careers: "Careers",
+  "": en.navigation.home,
+  about: en.navigation.about,
+  services: en.navigation.services,
+  contact: en.navigation.contact,
+  appointment: en.appointment.appointments,
+  careers: en.careers.title,
+  "privacy-notice": en.legal.privacy,
+  "terms-of-service": en.legal.terms,
   ...Object.fromEntries(
-    services.map((service) => [service.slug, service.name]),
+    services.map((service) => [service.slug, en.serviceContent[service.slug as keyof typeof en.serviceContent].name]),
   ),
 };
 
 export function metadataFor(slug: string): Metadata {
   const title = `${titles[slug]} — D’ Embassy`;
   const description =
-    services.find((service) => service.slug === slug)?.description ??
+    en.serviceContent[slug as keyof typeof en.serviceContent]?.description ??
     descriptions[slug];
   const url = new URL(slug ? `/${slug}/` : "/", origin).toString();
 
   return {
     title,
     description,
+    ...(slug === "privacy-notice" || slug === "terms-of-service" ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: url },
     openGraph: {
       title,

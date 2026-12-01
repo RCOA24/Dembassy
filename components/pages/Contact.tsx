@@ -1,89 +1,93 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import Link from "../localized-link";
+import { whatsappNumber, whatsappUrl } from "../../lib/whatsapp";
 export default function Contact() {
+  const tr = useTranslations("contact");
   return (
     <>
       <section className="page-intro">
         <div className="wrap">
           <div className="breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">{tr("home")}</Link>
             <span>/</span>
-            <span>Contact</span>
+            <span>{tr("contact")}</span>
           </div>
-          <span className="eyebrow">Contact</span>
+          <span className="eyebrow">{tr("contact2")}</span>
           <h1>
-            A conversation can
-            <br />
-            <em>open new doors.</em>
+            {tr("aConversationCan")}<br />
+            <em>{tr("openNewDoors")}</em>
           </h1>
           <p>
-            Have a question or ready to get started? Connect with our team in
-            the Cayman Islands.
-          </p>
+            {tr("haveAQuestionOr")}</p>
         </div>
       </section>
       <section className="section wrap contact-grid">
         <div>
-          <span className="eyebrow">We’re here to help</span>
-          <h2>Let’s connect.</h2>
+          <span className="eyebrow">{tr("weReHereTo")}</span>
+          <h2>{tr("letSConnect")}</h2>
           <div className="contact-row">
-            <span className="eyebrow">Call our team</span>
+            <span className="eyebrow">{tr("callOurTeam")}</span>
             <a href="tel:+13459458006">+1 (345) 945-8006 ↗</a>
           </div>
           <div className="contact-row">
-            <span className="eyebrow">Email us</span>
-            <a href="mailto:admin@dembassy.ky">admin@dembassy.ky ↗</a>
+            <span className="eyebrow">WhatsApp</span>
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{whatsappNumber} ↗</a>
           </div>
           <div className="contact-row">
-            <span className="eyebrow">Visit us</span>
+            <span className="eyebrow">{tr("emailUs")}</span>
+            <a href="mailto:admin@dembassy.ky">{tr("adminDembassyKy")}</a>
+          </div>
+          <div className="contact-row">
+            <span className="eyebrow">{tr("visitUs")}</span>
             <p>
-              Unit 3C, Grand Cayman, 80 Shedden Road,
-              <br />
-              Elizabethan Square, Amerigo House,
-              <br />
-              KY1-1503, Cayman Islands
-            </p>
+              {tr("unit3cGrandCayman")}<br />
+              {tr("elizabethanSquareAmerigoHouse")}<br />
+              {tr("ky11503CaymanIslands")}</p>
             <a
               className="text-link"
               style={{ font: "12px Arial", marginTop: "15px" }}
               target="_blank"
-              rel="noopener"
-              href={
-                "https://www.google.com/maps/dir/?api=1&destination=19.2940755%2C-81.3798832"
-              }
+              rel="noopener noreferrer"
+              href="https://maps.app.goo.gl/z6ERwCTSebbF7CXK9"
             >
-              Get directions ↗
-            </a>
-          </div>
-          <div className="contact-row">
-            <span className="eyebrow">Support</span>
-            <a href="tel:+13459384978">+1 (345) 938-4978 ↗</a>
+              {tr("getDirections")}</a>
+            <div className="contact-map">
+              <iframe
+                title={tr("mapTitle")}
+                src="https://maps.google.com/maps?q=19.2940755%2C-81.3798832&z=17&output=embed"
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
           </div>
         </div>
         <div>
           <img
             className="office-photo"
             src="/assets/office.jpg?v=reception"
-            alt="D’ Embassy office reception"
+            alt={tr("dEmbassyOfficeReception")}
           />
-          <span className="eyebrow">Office hours · Cayman Islands time</span>
+          <span className="eyebrow">{tr("officeHoursCaymanIslands")}</span>
           <div className="hours">
             <div>
-              <span>Monday–Friday</span>
-              <span>8:30am–5:00pm</span>
+              <span>{tr("mondayFriday")}</span>
+              <span>{tr("label830am500pm")}</span>
             </div>
             <div>
-              <span>Saturday</span>
-              <span>By appointment</span>
+              <span>{tr("saturday")}</span>
+              <span>{tr("byAppointment")}</span>
             </div>
             <div>
-              <span>Sunday</span>
-              <span>Closed</span>
+              <span>{tr("sunday")}</span>
+              <span>{tr("closed")}</span>
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
             <Link className="button " href="/appointment/">
-              Request an appointment
-              <span aria-hidden="true">↗</span>
+              {tr("requestAnAppointment")}<span aria-hidden="true">↗</span>
             </Link>
           </div>
         </div>

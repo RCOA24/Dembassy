@@ -1,20 +1,26 @@
+import { NextIntlClientProvider } from "next-intl";
+import { messagesFor } from "../lib/messages";
+import type { Locale } from "../lib/locales";
 import type { Metadata } from "next";
-import { Footer } from "../components/footer";
-import { Header } from "../components/header";
+import { Footer } from "./footer";
+import { Header } from "./header";
 import { origin } from "../lib/site";
-import "./globals.css";
+import en from "../messages/en.json";
+import { whatsappNumber, whatsappUrl } from "../lib/whatsapp";
+import "../app/globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
   title: "D’ Embassy",
-  description: "Personal guidance in the Cayman Islands.",
+  description: en.metadata.description,
   icons: { icon: { url: "/assets/logodembassy.jpg", type: "image/jpeg" } },
 };
 
-export default function RootLayout({
-  children,
+export default function SiteLayout({
+  children, locale,
 }: {
   children: React.ReactNode;
+  locale: Locale;
 }) {
   const business = {
     "@context": "https://schema.org",
@@ -34,14 +40,19 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html lang={locale}>
       <body>
         <a className="skip" href="#main">
-          Skip to content
+          {messagesFor(locale).accessibility.skip}
         </a>
+        <NextIntlClientProvider locale={locale} messages={messagesFor(locale)}>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <a className="whatsapp-float" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${whatsappNumber}`}>
+          <img src="/assets/whatsapp.png" alt="" width="56" height="56" />
+        </a>
+        </NextIntlClientProvider>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

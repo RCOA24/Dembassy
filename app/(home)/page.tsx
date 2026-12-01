@@ -1,5 +1,5 @@
-import Home from "../components/pages/Home";
-import { metadataFor } from "../lib/site";
+import Home from "../../components/pages/Home";
+import { metadataFor } from "../../lib/site";
 
 export const metadata = metadataFor("");
 

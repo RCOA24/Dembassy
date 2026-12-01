@@ -1,8 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { services } from "../lib/site";
 import appointmentOptions from "../public/api/appointment-options.json";
+import englishMessages from "../messages/en.json";
 
 type ApiResponse = { ok: boolean; message: string };
 type ActiveRequest = { controller: AbortController; timer: ReturnType<typeof setTimeout>; cancelled: boolean; timedOut: boolean };
@@ -14,6 +16,9 @@ function isApiResponse(value: unknown): value is ApiResponse {
 }
 
 export function AppointmentForm() {
+  const tr = useTranslations("appointmentForm");
+  const content = useTranslations("serviceContent");
+  const errors = useTranslations("appointmentErrors");
   const [service, setService] = useState("");
   const [minimumDate, setMinimumDate] = useState("");
   const [sending, setSending] = useState(false);
@@ -80,22 +85,23 @@ export function AppointmentForm() {
       if (request.cancelled) return;
       if (request.timedOut) throw new DOMException("Request timed out", "AbortError");
       if (!isApiResponse(payload) || payload.ok !== response.ok) {
-        throw new Error("The server returned an unexpected response. Please try again or contact us directly.");
+        throw new Error(tr("unexpected"));
       }
       if (!response.ok) {
-        throw new Error(payload.message);
+        const key = Object.entries(englishMessages.appointmentErrors).find(([, message]) => message === payload.message)?.[0];
+        throw new Error(key ? errors(key) : payload.message);
       }
 
       form.reset();
       setService("");
-      setResult({ ok: true, message: "Your request was accepted for delivery. A copy was sent to your email address. The team will reply to confirm availability." });
+      setResult({ ok: true, message: tr("success") });
     } catch (error) {
       if (!request.cancelled) {
         setResult({
           ok: false,
-          message: request.timedOut ? "Your request timed out. It may have been received by our team. Please contact us before submitting again to avoid sending a duplicate request." :
-            error instanceof TypeError ? "We could not connect. Please check your connection and try again." :
-              error instanceof Error ? error.message : "Your request could not be sent. Please try again.",
+          message: request.timedOut ? tr("timeout") :
+            error instanceof TypeError ? tr("connection") :
+              error instanceof Error ? error.message : tr("failed"),
         });
       }
     } finally {
@@ -108,50 +114,48 @@ export function AppointmentForm() {
 
   return (
     <form id="appointment-form" className="form-panel" onSubmit={submit}>
-      <h2>Request an appointment</h2>
-      <p>Send your request to our team. You will receive a copy by email, and we will reply to confirm availability.</p>
+      <h2>{tr("requestAnAppointment")}</h2>
+      <p>{tr("sendYourRequestTo")}</p>
       <div className="form-row">
         <label>
-          Your name
-          <input required name="name" autoComplete="name" placeholder="Full name" maxLength={120} />
+          {tr("yourName")}<input required name="name" autoComplete="name" placeholder={tr("fullName")} maxLength={120} />
         </label>
         <label>
-          Email address
-          <input required name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} />
+          {tr("emailAddress")}<input required name="email" type="email" autoComplete="email" placeholder={tr("youExampleCom")} maxLength={254} />
         </label>
       </div>
       <label>
-        What can we help with?
-        <select name="service" id="appointment-service" required value={service} onChange={(event) => setService(event.target.value)}>
-          <option value="">Choose a service</option>
-          {services.map((item) => <option key={item.slug}>{item.name}</option>)}
-          <option>{appointmentOptions.otherService}</option>
+        {tr("whatCanWeHelp")}<select name="service" id="appointment-service" required value={service} onChange={(event) => setService(event.target.value)}>
+          <option value="">{tr("chooseAService")}</option>
+          {services.map((item) => (
+            <option key={item.slug} value={item.name}>
+              {/\bservices$/i.test(item.name) ? content(`${item.slug}.name`) : tr("serviceSuffix", {name: content(`${item.slug}.name`)})}
+            </option>
+          ))}
+          <option value={appointmentOptions.otherService}>{tr("other")}</option>
         </select>
       </label>
       <div className="form-row">
         <label>
-          Preferred date
-          <input name="date" type="date" required min={minimumDate || undefined} />
+          {tr("preferredDate")}<input name="date" type="date" required min={minimumDate || undefined} />
         </label>
         <label>
-          Preferred time of day
-          <select name="time">
-            {appointmentOptions.times.map((time) => <option key={time}>{time}</option>)}
+          {tr("preferredTimeOfDay")}<select name="time">
+            {appointmentOptions.times.map((time, index) => <option key={time} value={time}>{tr(index === 0 ? "morning" : "afternoon")}</option>)}
           </select>
         </label>
       </div>
       <label>
-        Anything you’d like us to know? <span style={{ fontWeight: 400 }}>(optional)</span>
-        <textarea name="message" placeholder="A brief description of the support you need" maxLength={3000} />
+        {tr("anythingYouDLike")}<span style={{ fontWeight: 400 }}>{tr("optional")}</span>
+        <textarea name="message" placeholder={tr("aBriefDescriptionOf")} maxLength={3000} />
       </label>
       <div style={{ position: "absolute", left: "-10000px" }} aria-hidden="true">
-        <label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+        <label>{tr("leaveThisFieldEmpty")}<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <p style={{ fontSize: 11 }}>
-        Please leave passport numbers and other sensitive documents out of this initial enquiry. Preferred times are in Cayman Islands time.
-      </p>
+        {tr("pleaseLeavePassportNumbers")}</p>
       <button className="button" type="submit" disabled={sending}>
-        {sending ? "Sending…" : "Send a Message"} <span aria-hidden="true">↗</span>
+        {sending ? tr("sending") : tr("send")} <span aria-hidden="true">↗</span>
       </button>
       {result && <div className="form-message" role={result.ok ? "status" : "alert"}>{result.message}</div>}
     </form>

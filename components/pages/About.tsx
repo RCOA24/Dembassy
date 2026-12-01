@@ -1,117 +1,91 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import Link from "../localized-link";
 import { CallToAction } from '../service-detail';
 export default function About() {
+  const tr = useTranslations("about");
   return (
     <>
       <section className="page-intro">
         <div className="wrap">
           <div className="breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">{tr("home")}</Link>
             <span>/</span>
-            <span>About us</span>
+            <span>{tr("aboutUs")}</span>
           </div>
-          <span className="eyebrow">About us</span>
+          <span className="eyebrow">{tr("aboutUs2")}</span>
           <h1>
-            Connections that go
-            <br />
-            <em>beyond borders.</em>
+            {tr("connectionsThatGo")}<br />
+            <em>{tr("beyondBorders")}</em>
           </h1>
           <p>
-            We help individuals and businesses move forward with reliable
-            solutions, personal attention and a global outlook.
-          </p>
+            {tr("weHelpIndividualsAnd")}</p>
         </div>
       </section>
       <section className="section wrap split">
         <img
-          src="/assets/team.jpg"
-          alt="Amerigo House, D’ Embassy’s office location"
+          src="/assets/office.jpg"
+          alt={tr("dEmbassyOfficeReception")}
         />
         <div className="split-copy">
-          <span className="eyebrow">Who we are</span>
+          <span className="eyebrow">{tr("whoWeAre")}</span>
           <h2>
-            People first.
-            <br />
-            Possibilities always.
-          </h2>
+            {tr("peopleFirst")}<br />
+            {tr("possibilitiesAlways")}</h2>
           <p>
-            D’ Embassy is a team of dedicated professionals connecting
-            individuals and businesses across borders. We make complex tasks
-            easier to understand, with a tailored approach to each client’s
-            goals.
-          </p>
+            {tr("dEmbassyIsA")}</p>
           <p>
-            We serve people from different industries, nationalities and
-            backgrounds, building relationships through trust, integrity and
-            care.
-          </p>
+            {tr("weServePeopleFrom")}</p>
           <p>
-            From the Cayman Islands to opportunities beyond, we believe personal
-            understanding is the starting point for meaningful support.
-          </p>
+            {tr("fromTheCaymanIslands")}</p>
           <Link className="button " href="/appointment/">
-            Meet your next step
-            <span aria-hidden="true">↗</span>
+            {tr("meetYourNextStep")}<span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
       <section className="section dark-section">
         <div className="wrap mission-grid">
           <div>
-            <span className="eyebrow">Our mission</span>
+            <span className="eyebrow">{tr("ourMission")}</span>
             <h2>
-              Connecting people
-              <br />
-              with the right solutions.
-            </h2>
+              {tr("connectingPeople")}<br />
+              {tr("withTheRightSolutions")}</h2>
             <p style={{ marginTop: "25px" }}>
-              Reliable service, innovative thinking and personalized guidance
-              that help people and businesses thrive locally and
-              internationally.
-            </p>
+              {tr("reliableServiceInnovativeThinking")}</p>
           </div>
           <div>
-            <span className="eyebrow">Our vision</span>
+            <span className="eyebrow">{tr("ourVision")}</span>
             <h2>
-              A trusted partner
-              <br />
-              for what comes next.
-            </h2>
+              {tr("aTrustedPartner")}<br />
+              {tr("forWhatComesNext")}</h2>
             <p style={{ marginTop: "25px" }}>
-              To be the go-to provider for solutions that support growth and new
-              possibilities, in Cayman and beyond.
-            </p>
+              {tr("toBeTheGo")}</p>
           </div>
         </div>
       </section>
       <section className="section wrap">
         <div className="section-head">
           <div>
-            <span className="eyebrow">What guides us</span>
-            <h2>The way we work matters.</h2>
+            <span className="eyebrow">{tr("whatGuidesUs")}</span>
+            <h2>{tr("theWayWeWork")}</h2>
           </div>
         </div>
         <div className="value-grid">
           <article>
-            <h3>Trust &amp; integrity</h3>
+            <h3>{tr("trustIntegrity")}</h3>
             <p>
-              Lasting relationships begin with dependable support and thoughtful
-              communication.
-            </p>
+              {tr("lastingRelationshipsBeginWith")}</p>
           </article>
           <article>
-            <h3>Your needs, understood</h3>
+            <h3>{tr("yourNeedsUnderstood")}</h3>
             <p>
-              Every client brings a different story. Our approach starts with
-              listening to yours.
-            </p>
+              {tr("everyClientBringsA")}</p>
           </article>
           <article>
-            <h3>Ideas that move you forward</h3>
+            <h3>{tr("ideasThatMoveYou")}</h3>
             <p>
-              Practical problem-solving and an inclusive perspective help us
-              respond to different challenges.
-            </p>
+              {tr("practicalProblemSolvingAnd")}</p>
           </article>
         </div>
       </section>

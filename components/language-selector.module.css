@@ -1,0 +1,17 @@
+.selector { position: relative; color: var(--ink); font-size: 14px; }
+.trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 9px 12px; background: #fff; color: var(--ink); border: 1px solid var(--line); border-radius: 4px; text-align: left; }
+.trigger svg { width: 19px; height: 19px; flex: none; }
+.trigger span { flex: 1; }
+.trigger .chevron { width: 16px; height: 16px; }
+.panel { position: absolute; top: calc(100% + 8px); right: 0; z-index: 20; width: min(260px, calc(100vw - 32px)); padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 4px 14px #0002; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 8px 10px; color: var(--ink); background: transparent; border: 0; border-radius: 3px; text-align: left; }
+.option:hover, .option[aria-current="true"] { background: var(--paper); }
+.option:focus-visible { outline: 3px solid #b68c3e; outline-offset: -3px; }
+.optionLabel { display: flex; align-items: center; gap: 10px; }
+.flag { display: block; width: 24px; height: 16px; flex: none; }
+.check { color: #806123; font-weight: bold; }
+@media (hover: hover) {
+  .trigger:hover { background: var(--paper); border-color: #a28b53; }
+  .option:hover { background: #eeeede; }
+}
+.trigger, .option { transition: background-color 0.2s, border-color 0.2s; }
