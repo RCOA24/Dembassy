@@ -1,56 +1,50 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import Link from "../localized-link";
 import { AppointmentForm } from "../appointment-form";
 export default function Appointment() {
+  const tr = useTranslations("appointment");
   return (
     <>
       <section className="page-intro">
         <div className="wrap">
           <div className="breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">{tr("home")}</Link>
             <span>/</span>
-            <span>Appointments</span>
+            <span>{tr("appointments")}</span>
           </div>
-          <span className="eyebrow">Appointments</span>
+          <span className="eyebrow">{tr("appointments2")}</span>
           <h1>
-            Your next chapter.
-            <br />
-            <em>Let’s talk about it.</em>
+            {tr("yourNextChapter")}<br />
+            <em>{tr("letSTalkAbout")}</em>
           </h1>
           <p>
-            Tell us what you need help with and send an appointment request
-            to our team.
-          </p>
+            {tr("tellUsWhatYou")}</p>
         </div>
       </section>
       <section className="section wrap contact-grid">
         <div>
-          <span className="eyebrow">Personal support starts here</span>
+          <span className="eyebrow">{tr("personalSupportStartsHere")}</span>
           <h2>
-            A time to discuss
-            <br />
-            your possibilities.
-          </h2>
+            {tr("aTimeToDiscuss")}<br />
+            {tr("yourPossibilities")}</h2>
           <p>
-            Choose a service and share a little about your plans. The team will
-            confirm availability and advise on next steps.
-          </p>
+            {tr("chooseAServiceAnd")}</p>
           <div className="contact-row">
-            <span className="eyebrow">Call our team</span>
+            <span className="eyebrow">{tr("callOurTeam")}</span>
             <a href="tel:+13459458006">+1 (345) 945-8006 ↗</a>
           </div>
           <div className="contact-row">
-            <span className="eyebrow">Email us</span>
-            <a href="mailto:admin@dembassy.ky">admin@dembassy.ky ↗</a>
+            <span className="eyebrow">{tr("emailUs")}</span>
+            <a href="mailto:admin@dembassy.ky">{tr("adminDembassyKy")}</a>
           </div>
           <div className="contact-row">
-            <span className="eyebrow">Visit us</span>
+            <span className="eyebrow">{tr("visitUs")}</span>
             <p>
-              Unit 3C, Grand Cayman, 80 Shedden Road,
-              <br />
-              Elizabethan Square, Amerigo House,
-              <br />
-              KY1-1503, Cayman Islands
-            </p>
+              {tr("unit3cGrandCayman")}<br />
+              {tr("elizabethanSquareAmerigoHouse")}<br />
+              {tr("ky11503CaymanIslands")}</p>
             <a
               className="text-link"
               style={{ font: "12px Arial", marginTop: "15px" }}
@@ -60,40 +54,31 @@ export default function Appointment() {
                 "https://www.google.com/maps/dir/?api=1&destination=19.2940755%2C-81.3798832"
               }
             >
-              Get directions ↗
-            </a>
+              {tr("getDirections")}</a>
           </div>
         </div>
         <AppointmentForm />
       </section>
       <section className="section wrap" style={{ paddingTop: "0" }}>
         <div className="faq">
-          <span className="eyebrow">Before we talk</span>
-          <h2>A few helpful answers.</h2>
+          <span className="eyebrow">{tr("beforeWeTalk")}</span>
+          <h2>{tr("aFewHelpfulAnswers")}</h2>
           <details>
             <summary>
-              Is my appointment confirmed when I complete this form?
-            </summary>
+              {tr("isMyAppointmentConfirmed")}</summary>
             <p>
-              No. The form sends your request to our team and emails you a copy.
-              The team will respond to confirm availability.
-            </p>
+              {tr("noTheFormSends")}</p>
           </details>
           <details>
-            <summary>What should I prepare for the first conversation?</summary>
+            <summary>{tr("whatShouldIPrepare")}</summary>
             <p>
-              Share the service you are interested in and a short overview of
-              your plans. The team can then explain which information or
-              documents are relevant to your situation.
-            </p>
+              {tr("shareTheServiceYou")}</p>
           </details>
           <details>
-            <summary>Can I contact the team directly?</summary>
+            <summary>{tr("canIContactThe")}</summary>
             <p>
-              Yes. Call
-              <a href="tel:+13459458006">+1 (345) 945-8006</a>
-              or email
-              <a href="mailto:admin@dembassy.ky">admin@dembassy.ky</a>.
+              {tr("yesCall")}<a href="tel:+13459458006">+1 (345) 945-8006</a>
+              {tr("orEmail")}<a href="mailto:admin@dembassy.ky">{tr("adminDembassyKy2")}</a>.
             </p>
           </details>
         </div>

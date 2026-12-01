@@ -1,15 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import Link from "./localized-link";
 
 import { useState } from "react";
 import { services } from "../lib/site";
+import { ServiceCardImage } from "./service-card-image";
 
 const filters = [
-  ["all", "All services"],
-  ["individual", "For individuals"],
-  ["business", "For businesses"],
-  ["documents", "Documents"],
+  ["all", "all"],
+  ["individual", "individual"],
+  ["business", "business"],
+  ["documents", "documents"],
 ] as const;
 
 function ServiceIcon({ name }: { name: string }) {
@@ -53,12 +55,14 @@ function ServiceIcon({ name }: { name: string }) {
 }
 
 export function ServiceDirectory() {
+  const tr = useTranslations("serviceDirectory");
+  const content = useTranslations("serviceContent");
   const [category, setCategory] = useState<string>("all");
   const [query, setQuery] = useState("");
   const results = services.filter(
     (service) =>
       (category === "all" || service.category === category) &&
-      [service.name, service.description, ...service.items]
+      [content(`${service.slug}.name`), content(`${service.slug}.description`), ...service.items.map((_, index) => content(`${service.slug}.item${index}`))]
         .join(" ")
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
@@ -66,7 +70,7 @@ export function ServiceDirectory() {
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter services">
+      <div className="filters" role="group" aria-label={tr("filterServices")}>
         {filters.map(([value, label]) => (
           <button
             key={value}
@@ -75,15 +79,15 @@ export function ServiceDirectory() {
             aria-pressed={category === value}
             onClick={() => setCategory(value)}
           >
-            {label}
+            {tr(label)}
           </button>
         ))}
         <div className="search">
           <input
             type="search"
             id="service-search"
-            aria-label="Search services"
-            placeholder="Search services…"
+            aria-label={tr("searchServices")}
+            placeholder={tr("searchServices2")}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
           />
@@ -96,10 +100,11 @@ export function ServiceDirectory() {
             href={`/${service.slug}/`}
             key={service.slug}
           >
+            <ServiceCardImage slug={service.slug} />
             <ServiceIcon name={service.icon} />
-            <h3>{service.name}</h3>
-            <p>{service.description}</p>
-            <span className="mini">{service.tag}</span>
+            <h3>{content(`${service.slug}.name`)}</h3>
+            <p>{content(`${service.slug}.description`)}</p>
+            <span className="mini">{content(`${service.slug}.tag`)}</span>
             <span className="arrow" aria-hidden="true">
               ↗
             </span>
@@ -107,19 +112,15 @@ export function ServiceDirectory() {
         ))}
         {results.length === 0 && (
           <p className="empty">
-            No services match your search. Try “passport”, “business” or contact
-            our team.
-          </p>
+            {tr("noServicesMatchYour")}</p>
         )}
         {category === "all" && !query.trim() && (
           <div className="service-card callout">
-            <h3>Not sure where to start?</h3>
+            <h3>{tr("notSureWhereTo")}</h3>
             <p>
-              Tell us about your plans. We’ll help you find the right service.
-            </p>
+              {tr("tellUsAboutYour")}</p>
             <Link className="text-link" href="/contact/">
-              Talk to our team ↗
-            </Link>
+              {tr("talkToOurTeam")}</Link>
           </div>
         )}
       </div>

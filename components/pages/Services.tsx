@@ -1,24 +1,28 @@
-import Link from "next/link";
+"use client";
+
+import { useTranslations } from "next-intl";
+import Link from "../localized-link";
 import { CallToAction } from '../service-detail';
 import { ServiceDirectory } from "../service-directory";
 export default function Services() {
+  const t = useTranslations("servicesIntro");
+  const nav = useTranslations("navigation");
   return (
     <>
       <section className="page-intro">
         <div className="wrap">
           <div className="breadcrumb">
-            <Link href="/">Home</Link>
+            <Link href="/">{nav("home")}</Link>
             <span>/</span>
-            <span>Our services</span>
+            <span>{nav("services")}</span>
           </div>
-          <span className="eyebrow">Our services</span>
+          <span className="eyebrow">{nav("services")}</span>
           <h1>
-            Find your way{" "}
-            <em>forward.</em>
+            {t("first")}{" "}
+            <em>{t("second")}</em>
           </h1>
           <p>
-            Explore personal, business and document services, all with the same
-            attentive approach.
+            {t("description")}
           </p>
         </div>
       </section>

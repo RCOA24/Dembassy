@@ -1,3 +1,4 @@
+import createNextIntlPlugin from "next-intl/plugin";
 import type { NextConfig } from "next";
 import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 
@@ -14,4 +15,5 @@ const config = (phase: string): NextConfig => ({
     },
   }),
 });
-export default config;
+const withNextIntl = createNextIntlPlugin("./lib/i18n-request.ts");
+export default (phase: string) => withNextIntl(config(phase));
