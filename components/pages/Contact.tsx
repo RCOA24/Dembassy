@@ -29,10 +29,7 @@ export default function Contact() {
           <h2>{tr("letSConnect")}</h2>
           <div className="contact-row">
             <span className="eyebrow">{tr("callOurTeam")}</span>
-            <a href="tel:+13459458006">+1 (345) 945-8006 ↗</a>
-          </div>
-          <div className="contact-row">
-            <span className="eyebrow">WhatsApp</span>
+            <span className="contact-phone">+1 (345) 945-8006</span>
             <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{whatsappNumber} ↗</a>
           </div>
           <div className="contact-row">

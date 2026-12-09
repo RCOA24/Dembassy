@@ -86,7 +86,7 @@
     "oneTrustedConnection": "一种值得信赖的连接。",
     "soManyWaysForward": "前进的道路有很多。",
     "forThePlacesYou": "对于您想去的地方和您想做的计划。找到适合您下一步的支持。",
-    "immigration": "移民",
+    "immigration": "移民服务",
     "findYourWayThrough": "找到在开曼群岛办理工作许可、居住和生活的途径。",
     "liveWorkInCayman": "在开曼生活和工作",
     "visaServices": "签证服务",
@@ -98,7 +98,7 @@
     "corporateServices": "企业服务",
     "practicalSupportToEstablish": "为您在开曼群岛建立和管理业务提供实际支持。",
     "buildYourBusiness": "建立您的业务",
-    "naturalization": "入籍",
+    "naturalization": "入籍服务",
     "guidanceForBritishOverseas": "英国海外领土公民身份和英国登记指南。",
     "takeTheNextStep": "采取下一步",
     "notaryJusticeOfThe": "公证人和太平绅士",
@@ -107,7 +107,7 @@
     "lookingForOngoingSupport": "正在寻找持续的支持？探索我们的管理包。",
     "viewAllServices": "查看所有服务 ↗",
     "amerigoHouseAtElizabethan": "George Town 的 Elizabethan Square 内的 Amerigo House",
-    "rootedInCaymanConnected": "扎根于开曼。与世界相连。",
+    "rootedInCaymanConnected": "扎根于开曼群岛。与世界相连。",
     "bigPossibilities": "巨大的可能性。",
     "aPersonalApproach": "个人方法。",
     "behindEveryApplicationIs": "每个申请的背后都是一个对未来有计划的个人、家庭或企业。这就是我们开始的地方。",
@@ -366,6 +366,15 @@
       "item1": "标准套餐：广告、工作许可证、护照盖章和数据归档",
       "item2": "入籍套餐：公民身份和护照支持",
       "item3": "综合方案：居住权、公民身份、护照和开曼身份"
+    },
+    "consultation": {
+      "name": "咨询",
+      "tag": "从一次对话开始",
+      "description": "与我们的团队讨论您的需求，了解下一步。",
+      "intro": "从一次对话开始。告诉我们您的情况和目标。",
+      "item0": "讨论您的需求和问题",
+      "item1": "了解相关服务",
+      "item2": "讨论可能的下一步"
     }
   },
   "accessibility": {

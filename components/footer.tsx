@@ -39,8 +39,8 @@ export function Footer() {
         <div>
           <span className="eyebrow">{t("connect")}</span>
           <a href="mailto:admin@dembassy.ky">admin@dembassy.ky ↗</a>
-          <a href="tel:+13459458006">+1 (345) 945-8006</a>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp: {whatsappNumber} ↗</a>
+          <span className="footer-phone">+1 (345) 945-8006</span>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{whatsappNumber} ↗</a>
           <Link href="/contact/">{t("visit")} ↗</Link>
         </div>
         <div>

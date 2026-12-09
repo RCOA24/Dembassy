@@ -582,7 +582,8 @@ footer p {
   width: 22px;
   height: 22px;
 }
-.footer-top > div > a:not(.footer-brand) {
+.footer-top > div > a:not(.footer-brand),
+.footer-phone {
   display: block;
   font-size: 12px;
   color: #c6ccc0;
@@ -747,10 +748,12 @@ footer p {
 .contact-row p {
   margin: 0;
 }
-.contact-row > a {
+.contact-row > a,
+.contact-phone {
   font-size: 22px;
   font-family: Georgia;
 }
+.contact-phone { display: block; }
 .office-photo {
   width: 100%;
   height: 350px;

@@ -86,7 +86,7 @@
     "oneTrustedConnection": "Isang pinagkakatiwalaang koneksyon.",
     "soManyWaysForward": "Napakaraming paraan pasulong.",
     "forThePlacesYou": "Para sa mga lugar na gusto mong puntahan at sa mga planong gusto mong gawin. Hanapin ang suporta na akma sa iyong susunod na hakbang.",
-    "immigration": "Imigrasyon",
+    "immigration": "Mga serbisyo sa imigrasyon",
     "findYourWayThrough": "Hanapin ang iyong paraan sa pamamagitan ng mga permit sa trabaho, paninirahan at buhay sa Cayman Islands.",
     "liveWorkInCayman": "Nakatira at nagtatrabaho sa Cayman",
     "visaServices": "Mga serbisyo ng visa",
@@ -98,7 +98,7 @@
     "corporateServices": "Mga serbisyo ng korporasyon",
     "practicalSupportToEstablish": "Praktikal na suporta upang maitatag at pamahalaan ang iyong negosyo sa Cayman Islands.",
     "buildYourBusiness": "Buuin ang iyong negosyo",
-    "naturalization": "Naturalisasyon",
+    "naturalization": "Mga serbisyo sa naturalisasyon",
     "guidanceForBritishOverseas": "Patnubay para sa pagkamamamayan ng British Overseas Territories at pagpaparehistro ng British.",
     "takeTheNextStep": "Gawin ang susunod na hakbang",
     "notaryJusticeOfThe": "Notaryo at Hustisya ng Kapayapaan",
@@ -107,7 +107,7 @@
     "lookingForOngoingSupport": "Naghahanap ng patuloy na suporta? Galugarin ang aming mga administratibong pakete.",
     "viewAllServices": "Tingnan ang lahat ng serbisyo ↗",
     "amerigoHouseAtElizabethan": "Amerigo House sa Elizabethan Square sa George Town",
-    "rootedInCaymanConnected": "Nag-ugat sa Cayman. Nakakonekta sa mundo.",
+    "rootedInCaymanConnected": "Nag-ugat sa Cayman Islands. Nakakonekta sa mundo.",
     "bigPossibilities": "Malaking posibilidad.",
     "aPersonalApproach": "Isang personal na diskarte.",
     "behindEveryApplicationIs": "Sa likod ng bawat aplikasyon ay isang tao, isang pamilya o isang negosyo na may plano para sa hinaharap. Doon tayo magsisimula.",
@@ -366,6 +366,15 @@
       "item1": "Karaniwang pakete: advertising, mga permit sa trabaho, pag-stamp ng pasaporte at pag-file ng data",
       "item2": "Pakete ng naturalisasyon: suporta sa pagkamamamayan at pasaporte",
       "item3": "Comprehensive package: residency, citizenship, passport at Cayman status"
+    },
+    "consultation": {
+      "name": "Konsultasyon",
+      "tag": "Magsimula sa isang pag-uusap",
+      "description": "Talakayin ang iyong mga pangangailangan at mga susunod na hakbang kasama ang aming team.",
+      "intro": "Magsimula sa isang pag-uusap. Ibahagi sa amin ang iyong sitwasyon at mga layunin.",
+      "item0": "Talakayin ang iyong mga pangangailangan at tanong",
+      "item1": "Tuklasin ang mga angkop na serbisyo",
+      "item2": "Pag-usapan ang mga posibleng susunod na hakbang"
     }
   },
   "accessibility": {

@@ -129,10 +129,9 @@ export function AppointmentForm() {
           <option value="">{tr("chooseAService")}</option>
           {services.map((item) => (
             <option key={item.slug} value={item.name}>
-              {/\bservices$/i.test(item.name) ? content(`${item.slug}.name`) : tr("serviceSuffix", {name: content(`${item.slug}.name`)})}
+              {item.slug === "consultation" || /\bservices$/i.test(item.name) ? content(`${item.slug}.name`) : tr("serviceSuffix", {name: content(`${item.slug}.name`)})}
             </option>
           ))}
-          <option value={appointmentOptions.otherService}>{tr("other")}</option>
         </select>
       </label>
       <div className="form-row">

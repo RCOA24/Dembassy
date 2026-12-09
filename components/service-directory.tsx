@@ -37,6 +37,7 @@ function ServiceIcon({ name }: { name: string }) {
     leaf: <path d="M20 3C7 2 3 8 5 15s14 4 15-12ZM4 21 15 9" />,
     pen: <path d="m4 16 12-12 4 4L8 20H4v-4ZM13 7l4 4M12 21h9" />,
     file: <path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7" />,
+    conversation: <><path d="M4 4h16v12H9l-5 4V4Z" /><path d="M8 8h8M8 12h6" /></>,
   };
   return (
     <svg

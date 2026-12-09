@@ -7,6 +7,7 @@ const serviceImages: Record<string, string | undefined> = {
   "naturalization-services": undefined,
   "notary-public-justice-of-the-peace": undefined,
   "administrative-assistance-package": undefined,
+  consultation: undefined,
 };
 
 export function ServiceCardImage({ slug }: { slug: string }) {

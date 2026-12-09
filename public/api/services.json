@@ -102,5 +102,19 @@
       "Comprehensive package: residency, citizenship, passports and Cayman status"
     ],
     "icon": "file"
+  },
+  {
+    "slug": "consultation",
+    "name": "Consultation",
+    "category": "general",
+    "tag": "Start with a conversation",
+    "description": "Discuss your needs and explore your next steps with our team.",
+    "intro": "A conversation is a place to start. Tell us about your circumstances and what you would like to achieve.",
+    "items": [
+      "Discuss your needs and questions",
+      "Explore relevant services",
+      "Talk through possible next steps"
+    ],
+    "icon": "conversation"
   }
 ]

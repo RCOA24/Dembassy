@@ -33,7 +33,7 @@ export default function Appointment() {
             {tr("chooseAServiceAnd")}</p>
           <div className="contact-row">
             <span className="eyebrow">{tr("callOurTeam")}</span>
-            <a href="tel:+13459458006">+1 (345) 945-8006 ↗</a>
+            <span className="contact-phone">+1 (345) 945-8006</span>
           </div>
           <div className="contact-row">
             <span className="eyebrow">{tr("emailUs")}</span>
@@ -77,8 +77,8 @@ export default function Appointment() {
           <details>
             <summary>{tr("canIContactThe")}</summary>
             <p>
-              {tr("yesCall")}<a href="tel:+13459458006">+1 (345) 945-8006</a>
-              {tr("orEmail")}<a href="mailto:admin@dembassy.ky">{tr("adminDembassyKy2")}</a>.
+              {tr("yesCall")}{" "}<span>+1 (345) 945-8006</span>{" "}
+              {tr("orEmail")}{" "}<a href="mailto:admin@dembassy.ky">{tr("adminDembassyKy2")}</a>.
             </p>
           </details>
         </div>

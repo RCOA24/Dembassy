@@ -19,6 +19,11 @@ function LanguageFlag({ locale }: { locale: Locale }) {
       {locale === "ne" && <><path fill="#003893" d="M5 0 25 10H15l10 10H5z" /><path fill="#dc143c" d="M7 2.7 20 9H11l10.5 9H7z" /><path fill="#fff" d="M9 6.6a2.4 2.4 0 0 0 4.8 0 2 2 0 0 1-4.8 0M11.4 12l.6 1.3 1.4-.3-.8 1.2 1 1-1.4-.1-.8 1.3-.5-1.3-1.5.1 1-1-.8-1.2 1.4.3z" /></>}
       {locale === "hi" && <><path fill="#ff9933" d="M0 0h30v6.7H0z" /><path fill="#fff" d="M0 6.7h30v6.6H0z" /><path fill="#138808" d="M0 13.3h30V20H0z" /><circle cx="15" cy="10" r="2.7" fill="none" stroke="#000080" strokeWidth=".7" /><path stroke="#000080" strokeWidth=".35" d="M15 7.3v5.4m-2.7-2.7h5.4m-4.6-1.9 3.8 3.8m0-3.8-3.8 3.8" /></>}
       {locale === "es" && <><path fill="#aa151b" d="M0 0h30v20H0z" /><path fill="#f1bf00" d="M0 5h30v10H0z" /><path fill="#aa151b" stroke="#fff" strokeWidth=".4" d="M8 7h3v4.8l-1.5 1-1.5-1z" /><path fill="#f1bf00" d="M9.1 7.5h.8v3h-.8z" /></>}
+      {locale === "th" && <><path fill="#a51931" d="M0 0h30v20H0z" /><path fill="#fff" d="M0 3h30v14H0z" /><path fill="#2d2a4a" d="M0 6h30v8H0z" /></>}
+      {locale === "si" && <><path fill="#ffbe29" d="M0 0h30v20H0z" /><path fill="#00534e" d="M2 2h3v16H2z" /><path fill="#f58220" d="M5 2h3v16H5z" /><path fill="#8d153a" d="M9 2h19v16H9z" /><path fill="#ffbe29" d="M17 5l2 2 3 1-2 2 1 2-2 3-1-2-3 1 1-3-2-2 2-1z" /></>}
+      {locale === "it" && <><path fill="#009246" d="M0 0h10v20H0z" /><path fill="#fff" d="M10 0h10v20H10z" /><path fill="#ce2b37" d="M20 0h10v20H20z" /></>}
+      {locale === "de" && <><path d="M0 0h30v7H0z" /><path fill="#d00" d="M0 7h30v6H0z" /><path fill="#ffce00" d="M0 13h30v7H0z" /></>}
+      {locale === "fr" && <><path fill="#002395" d="M0 0h10v20H0z" /><path fill="#fff" d="M10 0h10v20H10z" /><path fill="#ed2939" d="M20 0h10v20H20z" /></>}
     </svg>
   );
 }

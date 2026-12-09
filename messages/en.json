@@ -86,7 +86,7 @@
     "oneTrustedConnection": "One trusted connection.",
     "soManyWaysForward": "So many ways forward.",
     "forThePlacesYou": "For the places you want to go and the plans you want to make. Find the support that fits your next step.",
-    "immigration": "Immigration",
+    "immigration": "Immigration services",
     "findYourWayThrough": "Find your way through work permits, residency and life in the Cayman Islands.",
     "liveWorkInCayman": "Live & work in Cayman",
     "visaServices": "Visa services",
@@ -98,7 +98,7 @@
     "corporateServices": "Corporate services",
     "practicalSupportToEstablish": "Practical support to establish and manage your business in the Cayman Islands.",
     "buildYourBusiness": "Build your business",
-    "naturalization": "Naturalization",
+    "naturalization": "Naturalization services",
     "guidanceForBritishOverseas": "Guidance for British Overseas Territories citizenship and British registration.",
     "takeTheNextStep": "Take the next step",
     "notaryJusticeOfThe": "Notary & Justice of the Peace",
@@ -107,7 +107,7 @@
     "lookingForOngoingSupport": "Looking for ongoing support? Explore our administrative packages.",
     "viewAllServices": "View all services ↗",
     "amerigoHouseAtElizabethan": "Amerigo House at Elizabethan Square in George Town",
-    "rootedInCaymanConnected": "Rooted in Cayman. Connected to the world.",
+    "rootedInCaymanConnected": "Rooted in the Cayman Islands. Connected to the world.",
     "bigPossibilities": "Big possibilities.",
     "aPersonalApproach": "A personal approach.",
     "behindEveryApplicationIs": "Behind every application is a person, a family or a business with a plan for the future. That’s where we begin.",
@@ -366,6 +366,15 @@
       "item1": "Standard package: advertising, work permits, passport stamping and data filing",
       "item2": "Naturalization package: citizenship and passport support",
       "item3": "Comprehensive package: residency, citizenship, passports and Cayman status"
+    },
+    "consultation": {
+      "name": "Consultation",
+      "tag": "Start with a conversation",
+      "description": "Discuss your needs and explore your next steps with our team.",
+      "intro": "A conversation is a place to start. Tell us about your circumstances and what you would like to achieve.",
+      "item0": "Discuss your needs and questions",
+      "item1": "Explore relevant services",
+      "item2": "Talk through possible next steps"
     }
   },
   "accessibility": {

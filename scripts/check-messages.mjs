@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const locales = ["en", "zh-CN", "fil", "ne", "hi", "es"];
+const locales = ["en", "zh-CN", "fil", "ne", "hi", "es", "th", "si", "it", "de", "fr"];
 const directory = resolve(process.argv[2] ?? "messages");
 
 function flatten(value, path = "", output = new Map()) {

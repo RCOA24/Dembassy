@@ -59,7 +59,7 @@ export function ServiceDetail({ service }: { service: Service }) {
           >
             {tr("requestAnAppointment")}<span aria-hidden="true">↗</span>
           </Link>
-          <a href="tel:+13459458006">+1 (345) 945-8006 ↗</a>
+          <span>+1 (345) 945-8006</span>
           <small style={{ marginTop: 20 }}>
             {tr("mondayFriday830am")}<br />
             {tr("saturdayByAppointment")}<br />

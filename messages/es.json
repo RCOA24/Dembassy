@@ -86,7 +86,7 @@
     "oneTrustedConnection": "Una conexión confiable.",
     "soManyWaysForward": "Hay muchos caminos a seguir.",
     "forThePlacesYou": "Para los lugares a los que quieres ir y los planes que quieres hacer. Encuentre el soporte que se adapta a su próximo paso.",
-    "immigration": "Inmigración",
+    "immigration": "Servicios de inmigración",
     "findYourWayThrough": "Encuentre su camino a través de permisos de trabajo, residencia y vida en las Islas Caimán.",
     "liveWorkInCayman": "Vivir y trabajar en Caimán",
     "visaServices": "Servicios de visas",
@@ -98,7 +98,7 @@
     "corporateServices": "Servicios corporativos",
     "practicalSupportToEstablish": "Apoyo práctico para establecer y administrar su negocio en las Islas Caimán.",
     "buildYourBusiness": "Construye tu negocio",
-    "naturalization": "Naturalización",
+    "naturalization": "Servicios de naturalización",
     "guidanceForBritishOverseas": "Orientación para la ciudadanía y el registro británico en los territorios británicos de ultramar.",
     "takeTheNextStep": "Da el siguiente paso",
     "notaryJusticeOfThe": "Notario y Juez de Paz",
@@ -107,7 +107,7 @@
     "lookingForOngoingSupport": "¿Busca apoyo continuo? Explore nuestros paquetes administrativos.",
     "viewAllServices": "Ver todos los servicios ↗",
     "amerigoHouseAtElizabethan": "Amerigo House en Elizabethan Square, en George Town",
-    "rootedInCaymanConnected": "Arraigado en Caimán. Conectado con el mundo.",
+    "rootedInCaymanConnected": "Arraigado en las Islas Caimán. Conectado con el mundo.",
     "bigPossibilities": "Grandes posibilidades.",
     "aPersonalApproach": "Un enfoque personal.",
     "behindEveryApplicationIs": "Detrás de cada solicitud hay una persona, una familia o una empresa con un plan de futuro. Ahí es donde comenzamos.",
@@ -366,6 +366,15 @@
       "item1": "Paquete estándar: publicidad, permisos de trabajo, sellado de pasaportes y archivo de datos.",
       "item2": "Paquete de naturalización: apoyo a la ciudadanía y el pasaporte",
       "item3": "Paquete completo: residencia, ciudadanía, pasaportes y estatus de Caimán"
+    },
+    "consultation": {
+      "name": "Consulta",
+      "tag": "Comience con una conversación",
+      "description": "Hable de sus necesidades y próximos pasos con nuestro equipo.",
+      "intro": "Una conversación es el punto de partida. Cuéntenos sus circunstancias y sus objetivos.",
+      "item0": "Hable de sus necesidades y preguntas",
+      "item1": "Explore los servicios pertinentes",
+      "item2": "Converse sobre los posibles próximos pasos"
     }
   },
   "accessibility": {

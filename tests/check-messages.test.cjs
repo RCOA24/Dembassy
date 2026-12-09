@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawnSync } = require("node:child_process");
 
-const locales = ["en", "zh-CN", "fil", "ne", "hi", "es"];
+const locales = ["en", "zh-CN", "fil", "ne", "hi", "es", "th", "si", "it", "de", "fr"];
 const checker = path.resolve(__dirname, "../scripts/check-messages.mjs");
 
 test("dictionary validation detects missing, extra and empty translations", (t) => {
