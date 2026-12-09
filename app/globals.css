@@ -628,6 +628,7 @@ footer p {
 }
 .legal-content h2 {
   font-size: 1.4rem;
+  letter-spacing: normal;
   margin: 2rem 0 0.75rem;
 }
 .legal-content p,
